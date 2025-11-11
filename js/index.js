@@ -1,32 +1,167 @@
-// Sistema para la página principal
+// Configuración del backend - CAMBIA ESTA URL
+const API_BASE_URL = 'https://tu-backend.railway.app'; // ← Tu URL de Railway
+
 class HomeSystem {
     constructor() {
-        this.cart = [];
+        this.productosDestacados = [];
     }
 
-    init() {
-        this.loadCart();
+    async init() {
+        await this.loadProductosDestacados();
         this.setupEventListeners();
-        this.updateCartCount();
     }
 
-    loadCart() {
-        const savedCart = localStorage.getItem('ferreteria_cart');
-        if (savedCart) {
-            this.cart = JSON.parse(savedCart);
+    async loadProductosDestacados() {
+        try {
+            console.log('🔄 Cargando productos destacados...');
+            
+            // Si tienes una API para productos destacados, úsala:
+            // const response = await fetch(`${API_BASE_URL}/api/productos-destacados`);
+            
+            // Por ahora, usa la misma API del catálogo
+            const response = await fetch(`${API_BASE_URL}/catalogo/api/buscar`);
+            
+            if (!response.ok) {
+                throw new Error(`Error: ${response.status}`);
+            }
+            
+            const data = await response.json();
+            
+            if (data.success && data.productos.length > 0) {
+                this.productosDestacados = data.productos.slice(0, 6); // Tomar primeros 6
+                this.renderProductosDestacados();
+            } else {
+                this.showNoProducts();
+            }
+            
+        } catch (error) {
+            console.error('❌ Error cargando productos:', error);
+            this.showError();
         }
     }
 
-    updateCartCount() {
-        const count = this.cart.reduce((total, item) => total + item.quantity, 0);
-        const cartCountElement = document.getElementById('cartCount');
-        if (cartCountElement) {
-            cartCountElement.textContent = count;
-            if (count === 0) {
-                cartCountElement.style.display = 'none';
-            } else {
-                cartCountElement.style.display = 'block';
+    renderProductosDestacados() {
+        const container = document.getElementById('productosContainer');
+        
+        if (!container || this.productosDestacados.length === 0) {
+            this.showNoProducts();
+            return;
+        }
+
+        // Agrupar por categoría (simulado)
+        const productosPorCategoria = this.groupByCategory(this.productosDestacados);
+        
+        let html = '';
+        
+        Object.keys(productosPorCategoria).forEach(categoria => {
+            html += `
+                <div class="mb-5">
+                    <h3 class="sector-title mb-4">${categoria}</h3>
+                    <div class="row">
+            `;
+            
+            productosPorCategoria[categoria].forEach(producto => {
+                html += `
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card product-card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center p-4 d-flex flex-column">
+                                ${producto.imagen_url ? 
+                                    `<img src="${producto.imagen_url}" alt="${producto.nombre}" class="product-image mx-auto mb-3"
+                                        style="width: 120px; height: 120px; object-fit: contain;">` :
+                                    `<div class="product-icon bg-success bg-opacity-10 text-success rounded-circle mx-auto mb-3"
+                                        style="width: 120px; height: 120px; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fas fa-tools fa-2x"></i>
+                                    </div>`
+                                }
+
+                                <h5 class="card-title product-title">${producto.nombre}</h5>
+                                <p class="card-text text-muted small">${producto.descripcion}</p>
+                                
+                                ${producto.stock > 0 ? 
+                                    `<p class="card-text text-success small">
+                                        <i class="fas fa-check-circle me-1"></i>
+                                        Disponible
+                                    </p>` :
+                                    `<p class="card-text text-danger small">
+                                        <i class="fas fa-times-circle me-1"></i>
+                                        Agotado
+                                    </p>`
+                                }
+                                
+                                <div class="mt-auto">
+                                    <div class="d-flex justify-content-between align-items-center mt-3">
+                                        <span class="product-price fw-bold text-success fs-5">C$${producto.precio}</span>
+                                        <small class="text-muted">Código: ${producto.codigo}</small>
+                                    </div>
+                                    
+                                    <div class="add-to-cart-section mt-3">
+                                        <a href="catalogo.html" class="btn btn-primary btn-sm w-100">
+                                            <i class="fas fa-eye me-1"></i>
+                                            Ver en Catálogo
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += `
+                    </div>
+                </div>
+            `;
+        });
+
+        container.innerHTML = html;
+    }
+
+    groupByCategory(productos) {
+        const grouped = {};
+        
+        productos.forEach(producto => {
+            const categoria = producto.categoria || 'General';
+            
+            if (!grouped[categoria]) {
+                grouped[categoria] = [];
             }
+            
+            // Limitar a 3 productos por categoría
+            if (grouped[categoria].length < 3) {
+                grouped[categoria].push(producto);
+            }
+        });
+        
+        return grouped;
+    }
+
+    showNoProducts() {
+        const container = document.getElementById('productosContainer');
+        if (container) {
+            container.innerHTML = `
+                <div class="alert alert-info text-center">
+                    <i class="fas fa-info-circle me-2"></i>
+                    No hay productos destacados disponibles en este momento.
+                    <br>
+                    <a href="catalogo.html" class="btn btn-primary mt-2">Ver Catálogo Completo</a>
+                </div>
+            `;
+        }
+    }
+
+    showError() {
+        const container = document.getElementById('productosContainer');
+        if (container) {
+            container.innerHTML = `
+                <div class="alert alert-warning text-center">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    No se pudieron cargar los productos. 
+                    <br>
+                    <small>Verifica tu conexión a internet.</small>
+                    <br>
+                    <a href="catalogo.html" class="btn btn-outline-primary mt-2">Ir al Catálogo</a>
+                </div>
+            `;
         }
     }
 
@@ -45,91 +180,27 @@ class HomeSystem {
             }
         });
 
-        // Smooth scroll para enlaces internos
+        // Smooth scroll
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
                 const target = document.querySelector(this.getAttribute('href'));
                 if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
             });
         });
-
-        // Inicializar dropdowns de Bootstrap
-        var dropdownElementList = [].slice.call(document.querySelectorAll('.dropdown-toggle'));
-        var dropdownList = dropdownElementList.map(function (dropdownToggleEl) {
-            return new bootstrap.Dropdown(dropdownToggleEl);
-        });
-
-        // Inicializar tooltips
-        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
-            return new bootstrap.Tooltip(tooltipTriggerEl);
-        });
-    }
-
-    showToast(message, type = 'info') {
-        const toastContainer = document.getElementById('toastContainer');
-        if (!toastContainer) return;
-
-        const toastId = 'toast-' + Date.now();
-
-        const icons = {
-            success: 'fa-check-circle',
-            error: 'fa-exclamation-circle',
-            warning: 'fa-exclamation-triangle',
-            info: 'fa-info-circle'
-        };
-
-        const toastHTML = `
-            <div id="${toastId}" class="toast toast-custom ${type} show" role="alert">
-                <div class="toast-header-custom">
-                    <div class="d-flex align-items-center w-100">
-                        <div class="toast-icon ${type}">
-                            <i class="fas ${icons[type] || 'fa-info-circle'}"></i>
-                        </div>
-                        <strong class="me-auto">
-                            ${type === 'success' ? '✅ Éxito' :
-                              type === 'error' ? '❌ Error' :
-                              type === 'warning' ? '⚠️ Advertencia' : 'ℹ️ Información'}
-                        </strong>
-                        <button type="button" class="btn-close btn-close-custom" onclick="this.closest('.toast').remove()"></button>
-                    </div>
-                </div>
-                <div class="toast-body-custom">
-                    ${message}
-                </div>
-            </div>
-        `;
-
-        toastContainer.insertAdjacentHTML('beforeend', toastHTML);
-
-        // Auto-remover después de 4 segundos
-        setTimeout(() => {
-            const toastElement = document.getElementById(toastId);
-            if (toastElement) {
-                toastElement.style.animation = 'fadeOut 0.5s ease-in forwards';
-                setTimeout(() => toastElement.remove(), 500);
-            }
-        }, 4000);
     }
 }
 
-// Inicializar cuando el DOM esté listo
+// Inicializar
 document.addEventListener('DOMContentLoaded', function() {
+    // Inicializar carrusel
+    const carousel = new bootstrap.Carousel(document.getElementById('mainCarousel'), {
+        interval: 5000
+    });
+    
+    // Inicializar sistema de productos
     window.homeSystem = new HomeSystem();
     window.homeSystem.init();
-    
-    // Configuración del carrusel
-    const myCarousel = document.getElementById('mainCarousel');
-    if (myCarousel) {
-        const carousel = new bootstrap.Carousel(myCarousel, {
-            interval: 5000,
-            wrap: true
-        });
-    }
 });
