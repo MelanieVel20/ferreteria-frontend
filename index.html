@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ferretería Las Brisas de Asososca</title>
+
+  <!-- Bootstrap y fuentes -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/styles/index.css">
+
+</head>
+
+<body>
+
+  <!-- Barra superior corregida -->
+  <div class="top-bar">
+    <div class="container d-flex justify-content-start">
+      <a href="https://wa.me/50588212693" target="_blank" class="top-link">
+        <i class="fas fa-phone-alt"></i> Contáctanos
+      </a>
+
+      <!-- Menú desplegable corregido -->
+      <div class="dropdown dropdown-center">
+        <a class="top-link dropdown-toggle" href="#" id="dropdownMenuButton1" role="button" data-bs-toggle="dropdown"
+          aria-expanded="false" onclick="bootstrap.Dropdown.getOrCreateInstance(this).toggle(); return false;">
+          <i class="fas fa-link"></i> Ir a sección
+        </a>
+        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1" data-bs-auto-close="outside"
+          style="z-index: 1031;">
+          <li><a class="dropdown-item" href="#productos"><i class="fas fa-star me-2"></i>Productos Destacados</a></li>
+          <li><a class="dropdown-item" href="#servicios"><i class="fas fa-tools me-2"></i>Nuestros Servicios</a></li>
+          <li><a class="dropdown-item" href="#contacto"><i class="fas fa-map-marker-alt me-2"></i>Ubicación y
+              Contacto</a>
+          </li>
+          <li>
+            <hr class="dropdown-divider">
+          </li>
+          <li><a class="dropdown-item" href="#footer-info"><i class="fas fa-info-circle me-2"></i>¿Quiénes somos?</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra de navegación principal con imagen a altura completa -->
+  <nav class="navbar navbar-expand-lg navbar-custom sticky-top" style="height: 100px;">
+    <div class="container h-100">
+      <a class="navbar-brand-custom h-100 d-flex align-items-center" href="/" style="padding: 0;">
+        <img src="assets/images/logo_ferreteria.webp" alt="Logo Ferretería Las Brisas" class="h-100"
+          style="object-fit: contain; padding: 5px 0;">
+        <div class="brand-text ms-3">
+          <h1 class="brand-name mb-0" style="line-height: 1.2;">Ferretería Las Brisas De Asososca</h1>
+        </div>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse h-100" id="navbarNav">
+        <ul class="navbar-nav ms-auto h-100">
+          <li class="nav-item ms-lg-3 d-flex align-items-center h-100">
+            <a class="nav-link nav-link-custom btn-home" href="index.html">
+              <i class="fas fa-home me-1"></i> Inicio
+            </a>
+          </li>
+          <li class="nav-item ms-lg-3 d-flex align-items-center h-100">
+            <a class="nav-link nav-link-custom btn-home" href="catalogo.html">
+              <i class="fas fa-th-list me-1"></i> Catálogo
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Carrusel -->
+  <div id="mainCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active" aria-current="true"
+        aria-label="Slide 1"></button>
+      <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+      <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    </div>
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="assets/images/CARRUSELIMAGES1.webp" class="d-block w-100" alt="Ferretería Las Brisas">
+        <div class="carousel-caption d-none d-md-block">
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="assets/images/CARRUSELIMAGES2.webp" class="d-block w-100" alt="Ofertas especiales">
+        <div class="carousel-caption d-none d-md-block">
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="assets/images/CARRUSELIMAGES3.webp" class="d-block w-100" alt="Atención personalizada">
+        <div class="carousel-caption d-none d-md-block">
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+
+  <!-- Sección de productos destacados -->
+  <section class="featured-section" id="productos">
+    <div class="container">
+      <h2 class="text-center section-title">Productos Destacados</h2>
+
+      {{#hasProducts productosPorSector}}
+      {{#each productosPorSector}}
+      <div class="mb-5">
+        <h3 class="sector-title mb-4">{{@key}}</h3>
+        <div class="row">
+          {{#each this}}
+          <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card product-card h-100 border-0 shadow-sm">
+              <div class="card-body text-center p-4 d-flex flex-column">
+                <!-- Imagen del producto o icono por defecto -->
+                {{#if this.Imagen_URL}}
+                <img src="{{this.Imagen_URL}}" alt="{{this.Nombre_Producto}}" class="product-image mx-auto mb-3"
+                  style="width: 120px; height: 120px; object-fit: contain;">
+                {{else}}
+                <div class="product-icon rounded-circle mx-auto mb-3"
+                  style="width: 120px; height: 120px; display: flex; align-items: center; justify-content: center;">
+                  <i class="fas {{this.Icono}}" style="font-size: 2.5rem;"></i>
+                </div>
+                {{/if}}
+
+                <h5 class="card-title product-title">{{this.Nombre_Producto}}</h5>
+                <p class="card-text text-muted small">Vendidos: {{this.CantidadVendidaFormatted}} unidades</p>
+
+                <div class="mt-auto">
+                  <div class="d-flex justify-content-between align-items-center mt-3">
+                    <span class="product-price fw-bold fs-5">{{this.PrecioPromedio}}</span>
+                    <small class="text-muted">Código: {{this.Cod_Producto}}</small>
+                  </div>
+
+                  <!-- Botón para ver más detalles -->
+                  <div class="add-to-cart-section mt-3">
+                    <a href="/catalogo" class="btn btn-primary btn-sm w-100">
+                      <i class="fas fa-eye me-1"></i>
+                      Ver en Catálogo
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          {{/each}}
+        </div>
+      </div>
+      {{/each}}
+      {{else}}
+      <div class="alert alert-info">No hay productos destacados disponibles.</div>
+      {{/hasProducts}}
+    </div>
+  </section>
+
+  <section class="py-5" id="servicios">
+    <div class="container">
+      <h2 class="text-center section-title">Nuestros Servicios</h2>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card h-100 border-0 hover-shadow">
+            <div class="card-body text-center p-4">
+              <div class="bg-primary bg-opacity-10 rounded-circle mx-auto mb-4"
+                style="width: 80px; height: 80px; display: flex; align-items: center; justify-content: center;">
+                <i class="fas fa-tags text-primary" style="font-size: 2rem;"></i>
+              </div>
+              <h4 class="card-title">Precios Accesibles</h4>
+              <p class="card-text">Ofrecemos los mejores precios del mercado con excelente relación calidad-precio.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 border-0 hover-shadow">
+            <div class="card-body text-center p-4">
+              <div class="bg-primary bg-opacity-10 rounded-circle mx-auto mb-4"
+                style="width: 80px; height: 80px; display: flex; align-items: center; justify-content: center;">
+                <i class="fas fa-boxes text-primary" style="font-size: 2rem;"></i>
+              </div>
+              <h4 class="card-title">Variedad de Productos</h4>
+              <p class="card-text">Amplio catálogo con diversidad de artículos para todas tus necesidades de
+                construcción.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 border-0 hover-shadow">
+            <div class="card-body text-center p-4">
+              <div class="bg-primary bg-opacity-10 rounded-circle mx-auto mb-4"
+                style="width: 80px; height: 80px; display: flex; align-items: center; justify-content: center;">
+                <i class="fas fa-user-tie text-primary" style="font-size: 2rem;"></i>
+              </div>
+              <h4 class="card-title">Atención al Cliente</h4>
+              <p class="card-text">Servicio personalizado y dedicado para resolver todas tus necesidades y consultas.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección de contacto -->
+  <section class="py-5 bg-light" id="contacto">
+    <div class="container">
+      <h2 class="text-center section-title mb-5">Ubicación y Contacto</h2>
+
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-6 d-flex">
+          <div class="contact-info-box bg-white p-4 rounded shadow-sm w-100">
+            <div class="d-flex mb-3">
+              <i class="fas fa-map-marker-alt text-primary mt-1 me-3"></i>
+              <div>
+                <h5 class="mb-1">Dirección</h5>
+                <p class="mb-0">De donde fue el Rastro Municipal 2c al sur, León</p>
+              </div>
+            </div>
+
+            <div class="d-flex mb-3">
+              <i class="fas fa-phone-alt text-primary mt-1 me-3"></i>
+              <div>
+                <h5 class="mb-1">Teléfono</h5>
+                <p class="mb-0">+505 8680 0409</p>
+              </div>
+            </div>
+
+            <div class="d-flex mb-3">
+              <i class="fas fa-envelope text-primary mt-1 me-3"></i>
+              <div>
+                <h5 class="mb-1">Correo Electrónico</h5>
+                <p class="mb-0">contacto@lasbrisas.com</p>
+              </div>
+            </div>
+
+            <div class="d-flex">
+              <i class="fas fa-clock text-primary mt-1 me-3"></i>
+              <div>
+                <h5 class="mb-1">Horario de Atención</h5>
+                <p class="mb-0">Lunes a Viernes: 8:00 AM - 5:00 PM<br>Sábado: 8:00 AM - 3:00 PM</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6 h-100">
+          <div class="map-container h-100">
+            <div class="ratio ratio-16x9 h-100">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3900.847240742862!2d-86.887418!3d12.425608!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDI1JzMyLjIiTiA4NsKwNTMnMTQuNyJX!5e0!3m2!1ses!2sni!4v1620000000000!5m2!1ses!2sni&q=Variedades+Bravo+Diaz%2C+Rastro+municipal%2C+León+21000"
+                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade" title="Ubicación exacta de Variedades Bravo Díaz">
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer-info">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-title">Ferretería Las Brisas</h5>
+          <p> Somos una ferretería nicaragüense comprometida con ofrecer productos de calidad para tus
+            proyectos de construcción y hogar. Con más de 15 años de experiencia, nos enorgullecemos de nuestro
+            servicio personalizado y atención al cliente. Comprometidos con el desarrollo de Nicaragua.</p>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-title">Misión</h5>
+          <p class="footer-text">Proveer materiales de construcción de calidad con servicio excepcional, contribuyendo
+            al
+            desarrollo de proyectos de nuestros clientes.</p>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-title">Visión</h5>
+          <p class="footer-text">Ser la ferretería líder en León, reconocida por nuestra variedad de productos, precios
+            competitivos y atención personalizada.</p>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-title">Contacto</h5>
+          <div class="footer-contact">
+            <p><i class="fas fa-map-marker-alt"></i> De donde fue el Rastro Municipal 2c al sur, León</p>
+            <p><i class="fas fa-phone-alt"></i> +505 8680 0409</p>
+            <p><i class="fas fa-envelope"></i> contacto@lasbrisas.com</p>
+            <p><i class="fas fa-clock"></i> Lunes-Viernes: 8AM-5PM</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom text-center pt-4">
+        <p class="mb-0">&copy; 2025 Ferretería Las Brisas de Asososca. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/index.js"></script>
+
+  <script>
+    // Debug para dropdowns
+    document.addEventListener('DOMContentLoaded', function () {
+      var dropdownElementList = [].slice.call(document.querySelectorAll('.dropdown-toggle'))
+      var dropdownList = dropdownElementList.map(function (dropdownToggleEl) {
+        return new bootstrap.Dropdown(dropdownToggleEl)
+      });
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Activar tooltips
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+      return new bootstrap.Tooltip(tooltipTriggerEl)
+    });
+
+    // Cambiar navbar al hacer scroll
+    window.addEventListener('scroll', function () {
+      const navbar = document.querySelector('.navbar-custom');
+      if (window.scrollY > 50) {
+        navbar.style.padding = '10px 0';
+        navbar.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
+      } else {
+        navbar.style.padding = '15px 0';
+        navbar.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
+      }
+    });
+  </script>
+</body>
+</html>
